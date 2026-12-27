@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;background:#e9dcf1;color:#56365f;font:16px/1.7 Montserrat,sans-serif;text-align:center}
+main{max-width:460px;margin:auto;background:#fff8fc;overflow:hidden}
+header{padding:0 24px 40px;background:linear-gradient(#f6cfe0,#e4d3f3 70%,#fff8fc)}
+section{padding:32px 26px;border-top:1px solid #ecd7e8}
+h1,h2,.name,.big{font-family:'Cormorant Garamond',serif;margin:0 0 12px}
+h1{font-size:150px;line-height:1;color:#8e4f91}
+h2{font-size:30px;line-height:1.2}
+.name{font-size:40px;font-style:italic}
+.big{font-size:28px}
+/* гүл шоғы */
+.flower{height:130px;background:
+ radial-gradient(circle at 50% 55%,#f3d58a 0 7px,transparent 8px),
+ radial-gradient(circle at 50% 33%,#e88fb8 0 20px,transparent 21px),
+ radial-gradient(circle at 57% 49%,#c99be0 0 20px,transparent 21px),
+ radial-gradient(circle at 54% 75%,#e88fb8 0 20px,transparent 21px),
+ radial-gradient(circle at 46% 75%,#c99be0 0 20px,transparent 21px),
+ radial-gradient(circle at 43% 49%,#f2aecb 0 20px,transparent 21px),
+ radial-gradient(circle at 26% 60%,#d9b8ec 0 24px,transparent 25px),
+ radial-gradient(circle at 74% 60%,#f6bfd5 0 24px,transparent 25px),
+ radial-gradient(ellipse 45px 14px at 15% 70%,#a9bfa0 98%,transparent),
+ radial-gradient(ellipse 45px 14px at 85% 70%,#a9bfa0 98%,transparent)}
+.btn,#play{display:inline-block;border:0;border-radius:30px;padding:13px 28px;background:#9a5a9e;color:#fff;font:500 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer}
+#play{position:fixed;right:12px;bottom:12px;z-index:2;padding:10px 18px}
+input:not([type=radio]){width:100%;padding:13px;border:1px solid #cfa9d6;border-radius:12px;font:inherit}
+label{display:block;margin:12px 0;text-align:left}
+#timer{display:flex;justify-content:center;gap:18px}
+#timer b{display:block;font:700 34px 'Cormorant Garamond',serif}
+footer{padding:20px 20px 90px;background:#f4e3f1}
