@@ -29,7 +29,7 @@ h2{font-size:31px}.name{font-size:44px}
 @keyframes flapR{to{transform:rotateY(-70deg)}}
 @keyframes float{50%{translate:0 -16px;rotate:3deg}}
 @keyframes drift{to{translate:80px calc(100vh + 240px);rotate:300deg}}
-@keyframes path{0%{translate:-15vw 90vh;rotate:40deg}25%{translate:60vw 55vh;rotate:-20deg}50%{translate:15vw 25vh;rotate:25deg}75%{translate:70vw 5vh;rotate:-30deg}to{translate:110vw -20vh;rotate:30deg}}
+@keyframes path{0%{translate:0 105vh;rotate:12deg}25%{translate:2vw 75vh;rotate:-12deg}50%{translate:0 45vh;rotate:12deg}75%{translate:2vw 15vh;rotate:-12deg}to{translate:0 -20vh;rotate:12deg}}
 @media(prefers-reduced-motion:reduce){.drift,.bf{display:none}.float,.frame,#intro img{animation:none}}`;
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Cormorant+Garamond:wght@500;700&display=swap"><style>${css}</style>`);
 const add = html => document.body.insertAdjacentHTML('beforeend', html);
@@ -60,7 +60,7 @@ intro.querySelector('button').onclick = () => {
   const test = new Image();
   test.onload = () => {
     for (let i = 0; i < 7; i++)
-      add(`<div class="bf" style="left:0;top:0;width:${55 + i % 3 * 22}px;animation-delay:${-i * 2}s"><div class="wings">${pic('butterfly.png')}${pic('butterfly.png')}</div></div>`);
+      add(`<div class="bf" style="${i % 2 ? 'right' : 'left'}:-3vw;top:0;width:${36 + i % 3 * 8}px;animation-delay:${-i * 2}s"><div class="wings">${pic('butterfly.png')}${pic('butterfly.png')}</div></div>`);
   };
   test.src = 'butterfly.png';
 };
