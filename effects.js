@@ -29,6 +29,8 @@ h2{font-size:31px}.name{font-size:44px}
 @keyframes flapR{to{transform:rotateY(-70deg)}}
 @keyframes float{50%{translate:0 -16px;rotate:3deg}}
 @keyframes drift{to{translate:80px calc(100vh + 240px);rotate:300deg}}
+@keyframes burst{0%{scale:.2;opacity:0}15%{opacity:1}to{translate:var(--x) var(--y);scale:1.2;opacity:0}}
+@keyframes hover{33%{translate:14vw -10vh;rotate:20deg}66%{translate:-12vw 8vh;rotate:-20deg}}
 @keyframes path{0%{translate:0 105vh;rotate:12deg}25%{translate:2vw 75vh;rotate:-12deg}50%{translate:0 45vh;rotate:12deg}75%{translate:2vw 15vh;rotate:-12deg}to{translate:0 -20vh;rotate:12deg}}
 @media(prefers-reduced-motion:reduce){.drift,.bf{display:none}.float,.frame,#intro img{animation:none}}`;
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Cormorant+Garamond:wght@500;700&display=swap"><style>${css}</style>`);
@@ -59,8 +61,24 @@ intro.querySelector('button').onclick = () => {
   document.body.style.overflow = '';
   const test = new Image();
   test.onload = () => {
-    for (let i = 0; i < 7; i++)
-      add(`<div class="bf" style="${i % 2 ? 'right' : 'left'}:-3vw;top:0;width:${36 + i % 3 * 8}px;animation-delay:${-i * 2}s"><div class="wings">${pic('butterfly.png')}${pic('butterfly.png')}</div></div>`);
+    const bf = (style) => {
+      add(`<div class="bf" style="${style}"><div class="wings">${pic('butterfly.png')}${pic('butterfly.png')}</div></div>`);
+      return document.body.lastElementChild;
+    };
+    // батырмадан кейін ортадан ұшып шығады
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * 6.283, r = 35 + i % 3 * 15;
+      const b = bf(`left:calc(50% - 30px);top:45%;width:${45 + i % 3 * 15}px;--x:${Math.cos(a) * r * 1.3}vw;--y:${Math.sin(a) * r}vh;animation:burst 3s ease-out ${i % 4 * .15}s both`);
+      setTimeout(() => b.remove(), 3800);
+    }
+    setTimeout(() => {
+      // бүйірдегілер
+      for (let i = 0; i < 5; i++)
+        bf(`${i % 2 ? 'right' : 'left'}:-3vw;top:0;width:${36 + i % 3 * 8}px;animation-delay:${-i * 2.8}s`);
+      // ортада аздап, мөлдір
+      for (let i = 0; i < 2; i++)
+        bf(`left:${30 + i * 32}%;top:${25 + i * 40}%;width:30px;opacity:.45;animation:hover 12s ease-in-out ${-i * 5}s infinite`);
+    }, 2500);
   };
   test.src = 'butterfly.png';
 };
