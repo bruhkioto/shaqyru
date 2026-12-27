@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>60 жас мерейтойына шақыру</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- АУДИО: music.mp3 файлын осы HTML-мен бір папкаға салыңыз -->
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+<button id="play" type="button">♫ Әуенді қосу</button>
+
+<main>
+<header>
+  <div class="flower"></div>
+  <p>Мерейтойға шақыру</p>
+  <h1>60</h1>
+  <p class="name">Гульзира</p>
+  <p>23 қаңтар 2027</p>
+</header>
+
+<section>
+  <h2 id="greeting">Қымбатты сыныптастарым!</h2>
+  <p>Сіздерді 2027 жылдың 23 қаңтарында 60 жасқа толатын туған күнімді бірге тамашалап өткізуге шақырамын!</p>
+</section>
+
+<section>
+  <h2>Той салтанаты</h2>
+  <p class="big">23 қаңтар, сенбі<br>сағат 16:00</p>
+  <div id="timer"></div>
+</section>
+
+<section>
+  <h2>Мекенжайымыз</h2>
+  <p><b>«Арша» (Arsha) мейманханасы</b><br>Алматы қаласы, Брусиловский көшесі, 164</p>
+  <!-- 2ГИС: href="#" орнына өз сілтемеңізді қойыңыз -->
+  <a class="btn" id="map" href="#" target="_blank" rel="noopener">2ГИС-тен ашу</a>
+</section>
+
+<section>
+  <h2>Келесіз бе?</h2>
+  <form id="rsvp">
+    <input name="name" placeholder="Аты-жөніңіз" aria-label="Аты-жөніңіз" required>
+    <label><input type="radio" name="answer" value="Келемін" required> Иә, келемін</label>
+    <label><input type="radio" name="answer" value="Келе алмаймын"> Өкінішке орай, келе алмаймын</label>
+    <button class="btn">Жауап жіберу</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+
+<footer>
+  <div class="flower"></div>
+  <p>Сіздерді күтемін!<br>Шақырушы: <b>Гульзира</b></p>
+</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
