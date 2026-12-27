@@ -1,5 +1,5 @@
 // Google Apps Script сілтемесін осында қойыңыз:
-const SCRIPT_URL = '';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxcFJKfnLvwh-jJ-hAjtE0uqZCCAaUnX5qWQayxkCDb35f3vcaKTOWRdWLBhhpeupZ6/exec';
 
 const $ = id => document.getElementById(id);
 const music = $('music');
